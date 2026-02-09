@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Email Translator | 비즈니스 이메일 번역기</title>
+    <meta name="description" content="Professional business email translator for Korean-English communication">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">
+                <span class="icon">✉️</span>
+                Business Email Translator
+            </h1>
+            <p class="subtitle">독일 엔지니어를 위한 간단명료한 비즈니스 이메일 번역기</p>
+        </header>
+
+        <div class="settings-panel">
+            <div class="api-selector">
+                <label for="api-choice">AI 엔진:</label>
+                <select id="api-choice" class="api-dropdown">
+                    <option value="gemini">Gemini API</option>
+                    <option value="chatgpt">ChatGPT API</option>
+                </select>
+            </div>
+            
+            <div class="api-key-input">
+                <input type="password" id="api-key" placeholder="API 키를 입력하세요" class="key-input">
+                <button id="save-key" class="save-btn">저장</button>
+            </div>
+            
+            <div class="status-indicator" id="status-indicator">
+                <span class="status-dot"></span>
+                <span class="status-text">API 키를 입력해주세요</span>
+            </div>
+        </div>
+
+        <div class="translator-container">
+            <div class="translation-panel left-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title" id="left-title">이메일 한국어</h2>
+                    <div class="panel-actions">
+                        <button class="action-btn" id="clear-left" title="지우기">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M2 4h12M5.333 4V2.667a1.333 1.333 0 0 1 1.334-1.334h2.666a1.333 1.333 0 0 1 1.334 1.334V4m2 0v9.333a1.333 1.333 0 0 1-1.334 1.334H4.667a1.333 1.333 0 0 1-1.334-1.334V4h9.334Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <button class="action-btn" id="copy-left" title="복사">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M13.333 6h-6C6.597 6 6 6.597 6 7.333v6c0 .737.597 1.334 1.333 1.334h6c.737 0 1.334-.597 1.334-1.334v-6c0-.736-.597-1.333-1.334-1.333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M3.333 10h-.666a1.333 1.333 0 0 1-1.334-1.333v-6a1.333 1.333 0 0 1 1.334-1.334h6A1.333 1.333 0 0 1 10 2.667v.666" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <textarea 
+                    id="left-text" 
+                    class="text-area" 
+                    placeholder="한국어로 이메일을 입력하세요..."
+                    spellcheck="false"
+                ></textarea>
+                <div class="char-count" id="left-count">0 자</div>
+            </div>
+
+            <div class="control-panel">
+                <button class="translate-btn" id="translate-btn">
+                    <span class="btn-icon" id="translate-icon">→</span>
+                    <span class="btn-text">번역하기</span>
+                </button>
+                
+                <button class="swap-btn" id="swap-btn" title="언어 전환">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+
+                <div class="tone-selector">
+                    <label>톤 선택:</label>
+                    <div class="tone-options">
+                        <button class="tone-btn active" data-tone="formal">공식적</button>
+                        <button class="tone-btn" data-tone="neutral">중립적</button>
+                        <button class="tone-btn" data-tone="friendly">친근한</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="translation-panel right-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title" id="right-title">이메일 영어</h2>
+                    <div class="panel-actions">
+                        <button class="action-btn" id="clear-right" title="지우기">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M2 4h12M5.333 4V2.667a1.333 1.333 0 0 1 1.334-1.334h2.666a1.333 1.333 0 0 1 1.334 1.334V4m2 0v9.333a1.333 1.333 0 0 1-1.334 1.334H4.667a1.333 1.333 0 0 1-1.334-1.334V4h9.334Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <button class="action-btn" id="copy-right" title="복사">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M13.333 6h-6C6.597 6 6 6.597 6 7.333v6c0 .737.597 1.334 1.333 1.334h6c.737 0 1.334-.597 1.334-1.334v-6c0-.736-.597-1.333-1.334-1.333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M3.333 10h-.666a1.333 1.333 0 0 1-1.334-1.333v-6a1.333 1.333 0 0 1 1.334-1.334h6A1.333 1.333 0 0 1 10 2.667v.666" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <textarea 
+                    id="right-text" 
+                    class="text-area" 
+                    placeholder="Translation will appear here..."
+                    spellcheck="false"
+                ></textarea>
+                <div class="char-count" id="right-count">0 chars</div>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <div class="history-header">
+                <h3>번역 히스토리</h3>
+                <button class="clear-history-btn" id="clear-history">전체 삭제</button>
+            </div>
+            <div class="history-list" id="history-list">
+                <p class="empty-history">번역 내역이 없습니다</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">번역 중...</p>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
