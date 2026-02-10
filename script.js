@@ -237,7 +237,7 @@ async function handleTranslate() {
 async function translateWithGemini(text) {
     const prompt = buildPrompt(text);
     
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${state.apiKey}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${state.apiKey}`;
     
     const response = await fetch(url, {
         method: 'POST',
